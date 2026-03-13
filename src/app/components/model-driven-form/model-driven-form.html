@@ -1,0 +1,44 @@
+<p>model-driven-form works!</p>
+
+<div>
+
+    <form [formGroup]="registerForm" (submit)="submitMyForm(registerForm)">
+
+        <p>
+            FirstName: <input formControlName="firstName">
+            @if (registerForm.controls['firstName'].hasError('required')) {
+            <span class="text-danger">FirstName is required</span>
+            }
+            @if (registerForm.controls['firstName'].hasError('minlength')) {
+            <span class="text-danger">FirstName should have minimum {{minAllowed}}</span>
+            }
+        </p>
+        <p>
+            LastName: <input formControlName="lastName">
+        </p>
+        <p>
+            Email: <input formControlName="email">
+        </p>
+
+        <div formGroupName="address">
+            <p>
+                Steet: <input formControlName="street">
+            </p>
+            <p>
+                City: <input formControlName="city">
+            </p>
+            <p>
+                Pincode: <input formControlName="pincode">
+            </p>
+
+        </div>
+
+        <input type="reset" value="clear">
+        <input type="submit" value="submit">
+
+    </form>
+    <button (click)="updateFormData()">Update</button>
+
+    <pre>{{registerForm.value | json}}</pre>
+
+</div>

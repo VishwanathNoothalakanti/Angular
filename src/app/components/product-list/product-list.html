@@ -1,0 +1,52 @@
+<h3 class="text-center">Product List</h3>
+
+
+<button class="btn btn-primary" (click)="openAlert()">Sweet alert</button>
+<button class="btn btn-primary" (click)="openSnackBar()">Sweet alert</button>
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-2">
+            <select (change)="categoryChanged($event)" class="form-control">
+                @for (category of categorySet; track $index) {
+                <option>{{category}}</option>
+                }
+            </select>
+        </div>
+        <div class="col-sm-6">
+            <input class="form-control" appTextonly type="search" placeholder="Search.."
+                (input)="searchCategory($event)" />
+        </div>
+        <div class="col-sm-4">
+            <button class="btn btn-primary" value="asc" (click)="sortByPrice($event)">Sort Ascending</button>
+            <button class="btn btn-secondary mx-1" value="desc" (click)="sortByPrice($event)">Sort Descending</button>
+        </div>
+    </div>
+    <div class="row mt-2">
+        @for (product of productArr | paginate: { itemsPerPage: 4, currentPage: p}; track $index) {
+        <div class="col-sm-3">
+            <div class="card" style="width: 18rem;">
+                <img src="{{product.image}}" class="card-img-top" alt="..." height="200">
+                <div class="card-body  text-center" appZoomin>
+                    <h5 class="card-title">{{product.category}}</h5>
+                    <p class="card-text">{{product.id}}</p>
+                    <p class="card-text text-truncate">{{product.title}}</p>
+                    <p class="card-text text-truncate">{{product.description}}</p>
+                    <p class="card-text">{{product.price}}</p>
+                    <p class="card-text">{{product.rating.rate}}<fa-icon [icon]='faStar'></fa-icon></p>
+                    <button class="btn btn-primary mx-1" [routerLink]="['/productdetails']"
+                        [queryParams]="{id:product.id,name:product.title,price:product.price}">Details</button>
+                </div>
+            </div>
+        </div>
+        } @empty {
+        <div>No products Found.</div>
+        }
+    </div>
+    <div class="row">
+        <div class="col-sm-5 offset-4">
+            <pagination-controls (pageChange)="p = $event"></pagination-controls>
+        </div>
+    </div>
+</div>

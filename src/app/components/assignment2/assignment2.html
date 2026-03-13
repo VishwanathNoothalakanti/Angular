@@ -1,0 +1,74 @@
+<!--3. Maintain a cart array
+	Use @for to display all cart items.
+	Show each item with quantity controls (+ and ñ buttons)
+	Calculate and display the total price
+	cartItems = [
+	  { id: 1, name: 'Wireless Headphones', price: 2499, qty: 1},
+	  { id: 2, name: 'Smart Watch', price: 4999, qty: 2 },
+	  { id: 3, name: 'Bluetooth Speaker', price: 1999, qty: 1 },
+	  { id: 4, name: 'Power Bank', price: 1299, qty: 3 }
+	];
+-->
+<div class="row">
+    @for (cartItem of cartItems; track $index) {
+    <div class="col-sm-3">
+        <div class="card" style="width: 18rem;">
+            <p>{{cartItem.id}}</p>
+            <p>{{cartItem.name}}</p>
+            <p>{{cartItem.price}}</p>
+            <div>
+                <button (click)="increment(cartItem)">+</button>
+                <p>{{cartItem.qty}}</p>
+                <button (click)="decrement(cartItem)">-</button>
+            </div>
+        </div>
+    </div>
+    }
+    <h4>total price: {{getTotalPrice()}}</h4>
+</div>
+
+
+<!--4. Display Array of employees in a table
+   a. Display Salary in green  if salary > 50000, else Display Salary in red, using [ngStyle]
+   b. Apply a CSS class "inactive" to employees whose status is "Inactive" using [ngClass]
+   c. Add bold font and blue color only for employees whose role is "Manager" using [ngClass]
+   d. Apply a different row background color based on employee role:
+		Manager = lightyellow , Developer = lightblue , Tester = lightpink
+   e. Show salary in a badge style with dynamic color
+      Green if salary > 70,000 , Orange if between 40,000ñ70,000, Red if < 40,000
+	  
+	 let employees = [
+        { id: 1, name: 'Amit Sharma', role: 'Manager', salary: 85000, status: 'Active', gender: 'male' },
+        { id: 2, name: 'Priya Verma', role: 'Developer', salary: 65000, status: 'Active', gender: 'female' },
+        { id: 3, name: 'Rahul Mehta', role: 'Tester', salary: 38000, status: 'Inactive', gender: 'male' },
+        { id: 4, name: 'Sneha Iyer', role: 'Developer', salary: 42000, status: 'Inactive', gender: 'female' },
+        { id: 5, name: 'Karan Singh', role: 'Manager', salary: 52000, status: 'Active', gender: 'male' },
+        { id: 6, name: 'Neha Gupta', role: 'Tester', salary: 72000, status: 'Active', gender: 'female' }
+     ];-->
+
+<div>
+
+    <table class="table table-bordered text-center">
+
+        <tbody>
+            @for (employee of employees; track $index) {
+            <tr>
+                <td>{{ employee.id }}</td>
+                <td [ngClass]="{
+                    'fw-bold text-primary': employee.role === 'Manager'
+                  }">{{ employee.name }}</td>
+                <td>{{ employee.role }}</td>
+                <td [ngStyle]="{
+            color: employee.salary > 50000 ? 'green' : 'red'
+          }">
+                    {{ employee.salary }}
+                </td>
+                <td>{{ employee.status }}</td>
+                <td>{{ employee.gender }}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+
+</div>

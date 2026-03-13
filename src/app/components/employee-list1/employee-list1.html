@@ -1,0 +1,13 @@
+<p>employee-list1 works!</p>
+
+<table>
+    @for (emp of employees$ | async; track $index) {
+    <tr>
+        <td>{{emp.name}}</td>
+        <td>{{emp.department}}</td>
+        <td>
+            <button (click)="deleteEmployee(emp.id)">Clear</button>
+        </td>
+    </tr>
+    }
+</table>

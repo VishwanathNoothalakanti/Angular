@@ -1,0 +1,54 @@
+import { Component } from '@angular/core';
+import { Routes } from '@angular/router';
+import { Home } from './components/home/home';
+import { Career } from './components/career/career';
+import { Contactus } from './components/contactus/contactus';
+import { Aboutus } from './components/aboutus/aboutus';
+import { Notfound } from './components/notfound/notfound';
+import { Products } from './components/products/products';
+import { userInfo } from 'os';
+import { UserList } from './components/user-list/user-list';
+import { ProductList } from './components/product-list/product-list';
+import { UserDetails1 } from './components/user-details1/user-details1';
+import { ProductDetails } from './components/product-details/product-details';
+import { PermanentJobs } from './components/permanent-jobs/permanent-jobs';
+import { ContractJobs } from './components/contract-jobs/contract-jobs';
+import { UploadVideos } from './components/upload-videos/upload-videos';
+import { trainerGuard } from './guards/trainer-guard';
+
+export const routes: Routes = [
+
+{ path: 'home', component: Home },
+{ path: 'aboutus', component: Aboutus },
+
+// { path: 'careers', component: Career },
+
+{
+    path: 'careers',
+    component: Career,
+    children: [
+      { path: 'permanent', component: PermanentJobs },
+      { path: 'contract', component: ContractJobs },
+    ]
+  },
+
+{ path: 'contactus', component: Contactus },
+
+{ path: 'products', component: ProductList },
+
+{ path: 'product-details', component: ProductDetails },
+
+
+{ path: 'users', component: UserList },
+{ path: 'upload-videos', component: UploadVideos, canActivate: [trainerGuard] },
+
+
+{ path: 'userdetails/:id', component: UserDetails1 },
+
+{path: '', component: Home}, 
+{path: '**', component: Notfound},
+
+
+
+];
+

@@ -1,0 +1,110 @@
+<div class="border border-3 rounded-3 p-3 m-3">
+    <h4>Assignment-1</h4>
+    <div>Have a paragraph and a toggle button; on clicking the button, control the visibility (Show / Hide) of the
+        paragraph.</div>
+
+    <h1 [hidden]="!flag">Helloooo, I am a paragraph</h1>
+    <button (click)="flag=!flag">{{ flag ? 'Hide' : 'Show'}}</button>
+</div>
+
+<!-- Create a textarea with maxLength = 100; as the user keeps typing, count and display how many words and how many characters are typed and  remaining characters.-->
+
+<div class="border border-3 rounded-3 p-3 m-3">
+
+    <textarea placeholder="Type something" maxlength="100" [(ngModel)]="message"></textarea>
+    <div>Entered Message: {{message}}</div>
+    <div>Words Count Message: {{message.split(' ').length - 1}}</div>
+    <div>characters count: {{message.length}}</div>
+    <div>Remaining chars: {{100 - message.length}}</div>
+
+
+</div>
+
+<!--Create a dropdown with state names; when the user changes the dropdown value, print the selected value in a div.-->
+
+<div class="border border-3 rounded-3 p-3 m-3">
+
+    <label>Choose City:</label>
+
+    <select (click)="saveState($event)">
+        <option value="">Select City</option>
+        <option value="Alabama">Alabama</option>
+        <option value="Connecticut">Connecticut</option>
+        <option value="New York">New York</option>
+    </select>
+
+    <div>SelectedState: {{selectedState}}</div>
+
+</div>
+
+<!-- 4. create a input box, toggle the type of that input box to (text/password)-->
+
+<div class="border border-3 rounded-3 p-3 m-3">
+
+    <div><input placeholder="Password" (input)="captureInput($event)" [type]="password ? 'text' : 'password'"></div>
+    <button (click)="Toggle()">{{password ? 'Hide password' : 'show password'}}</button>
+
+</div>
+
+<!-- Create a counter example with three controls: Increment, Decrement, and Reset.-->
+
+<div class="border border-3 rounded-3 p-3 m-3">
+
+    <p>Count: {{count}}</p>
+    <button (click)="increment()">Increment(+)</button>
+    <button (click)="decrement()">Decrement(-)</button>
+    <button (click)="reset()">Reset</button>
+
+</div>
+
+<!--Create two input boxes and a dropdown (+ , - , * , /) and perform arithmetic operations based on the selected operator.-->
+
+<div class="border border-3 rounded-3 p-3 m-3">
+
+    <input value="Enter a number" (input)="firstNumber($event)">
+    <input value="Enter a number" (input)="secondNumber($event)">
+
+    <select [(ngModel)]="operator">
+        <option>-select-</option>
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select>
+
+    <button (click)="calculate()" class="m-2">Calculate</button>
+    <p>Result : {{result}}</p>
+
+</div>
+
+<!--9. Create a dropdown with colors and change the background color of a div based on selection.-->
+
+<div class="border border-3 rounded-3 p-3 m-3">
+
+    <select (click)="dropdown($event)">
+        <option>-Default-</option>
+        <option value="Blue">Blue</option>
+        <option value="Red">Red</option>
+        <option value="purple">purple</option>
+    </select>
+
+    <div [style.background-color]="selectedColor">hello</div>
+
+</div>
+
+<!--Create a button that increases font size and another button that decreases font size for a paragraph.-->
+
+<div class="border border-3 rounded-3 p-3 m-3">
+    <p [style.font-size.px]="size">Name:{{name1}}</p>
+    <button (click)="increase()">Increase font size</button>
+    <button (click)="decrease()">Decrease Font size</button>
+</div>
+
+<!--Create a temperature converter to convert Celsius to Fahrenheit.-->
+
+<div class="border border-3 rounded-3 p-3 m-3">
+    <div><input placeholder="Enter in Celsius" [(ngModel)]="celsius"><button class="m-2">convert</button><button
+            (click)="reset1()">Reset</button>
+    </div>
+    <p>In Fahrenheit : {{ celsius === 0 ? '' : (9/5 * celsius) + 32}}</p>
+</div>

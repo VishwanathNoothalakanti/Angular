@@ -1,0 +1,23 @@
+<div>
+    <table class="table table-bordered text-center">
+        <!-- <thead>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>salary</th>
+        </thead> -->
+        <tbody>
+            @for(emp of employees;track $index){
+            <tr>
+                <td>{{emp.id}}</td>
+                <td>{{emp.name}}</td>
+                <td>{{emp.department}}</td>
+                <td>{{emp.salary}}</td>
+                <td>
+                    <button class="btn btn-danger btn-sm" (click)="deleteEmp(emp.id)">Delete</button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

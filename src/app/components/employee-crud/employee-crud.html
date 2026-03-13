@@ -1,0 +1,17 @@
+<table class="table table-bordered text-center">
+    <tbody>
+        @for (emp of employees; track $index) {
+        <tr>
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.department }}</td>
+            <td>{{ emp.salary }}</td>
+
+            <td>
+                <button>
+                    View
+                </button>
+        </tr>
+        }
+    </tbody>
+</table>

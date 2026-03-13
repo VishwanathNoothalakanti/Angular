@@ -1,0 +1,89 @@
+<h3 class="text-center">Lets learn Directives</h3>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>*ngIf Demo, Before Angular 17</div>
+    <input type="number" [(ngModel)]="num" />
+    <div *ngIf="num%2 == 0">{{num}} is Even Number</div>
+    <div *ngIf="num%2 != 0">{{num}} is Odd Number</div>
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div> if after angular-17</div>
+    @if (num%2 == 0) {
+    <div>{{num}} is Even Number</div>
+    }@else {
+    <div>{{num}} is Odd Number</div>
+    }
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>Switch Case</div>
+    @switch (num) {
+    @case (1) { <h1>Monday</h1>}
+    @case (2) { <h1>Tuesday</h1>}
+    @case (3) { <h1>wednesday</h1>}
+    @case (4) { <h1>Thursday</h1>}
+    @case (5) { <h1>fri</h1>}
+    @case (6) { <h1>sat</h1>}
+    @case (7) { <h1>sun</h1>}
+    @default { <h1>Not a valid number</h1>}
+    }
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>Car List</div>
+    <ul>
+        @for (cars of cars; track $index) {
+        <li>{{cars}}</li>
+        }
+    </ul>
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <select [(ngModel)]="selectedCar">
+        <option>-Default-</option>
+        @for (car of cars; track $index) {
+        <option>{{ car }}</option>
+        }
+    </select>
+    <div>selectedCar: {{selectedCar}}</div>
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>Employee Table:</div>
+    <table class="table rable-bordered table-striped">
+        <tbody>
+            @for (emp of employees; track $index) {
+            <tr>
+                <td>{{$index + 1}}</td>
+                <td>{{emp.eId}}</td>
+                <td>{{emp.name}}</td>
+                <td>{{emp.gender}}</td>
+                <td>{{emp.sal}}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>ngStyle is used to apply some style conditionally:</div>
+    <input type="number" [(ngModel)]="num">
+    <p [style.color]="num % 2 == 0 ? 'blue' : 'red'"> Add a style </p>
+    <p [style.fontSize.px]='num % 2 == 0 ? 24 : 36'> Add style with unit </p>
+    <p [style.background-color]=" num % 2 == 0?'green':'blue' "> Add style conditionally </p>
+    <p [ngStyle]="num % 2 == 0 ? myStyle1 : myStyle2"> NgStyle for multiple values </p>
+    <p [ngStyle]="myFunction()"> NgStyle for multiple values </p>
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>ngClass is used to apply some css class conditionally:</div>
+    <input type="number" [(ngModel)]="num">
+    <button [ngClass]="['btn','mx-2', num % 2 == 0 ? 'btn-success' : 'btn-danger']">Click Me</button>
+</div>
+
+<div>
+    <app-my-model>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNhP0Gd7nUNIY-mzCZlppHqrLXdn9V3aYC8Q&s" alt="">
+    </app-my-model>
+</div>

@@ -1,0 +1,32 @@
+<p>signal-arraytodos works!</p>
+
+<h2>Todo List</h2>
+
+<p>Completed: {{ completedToDos().length }}</p>
+<p>Remaining: {{ remainingToDos().length }}</p>
+
+<table>
+    <tbody>
+        @for (todo of todos(); track $index) {
+
+        <tr>
+            <td>{{ todo.id }}</td>
+            <td>{{ todo.title }}</td>
+            <td>{{ todo.isCompleted ? 'Completed' : 'Pending' }}</td>
+
+            <td>
+                <button (click)="toggleTodo(todo.id)">
+                    Toggle
+                </button>
+            </td>
+
+            <td>
+                <button (click)="deleteTodo(todo.id)">
+                    Delete
+                </button>
+            </td>
+        </tr>
+
+        }
+    </tbody>
+</table>
